@@ -2,17 +2,8 @@
 *.m~
 *.autosave
 *.slx.r*
-*.mdl.r*
-# Backup file
 *.bak
-*.p
-*.mex*
-*.mlappinstall
-*.mltbx
-*.ctf
-helpsearch*/
-slprj/
-sccprj/
-codegen/
 *.slxc
+slprj/
+codegen/
 .MATLABDriveTag

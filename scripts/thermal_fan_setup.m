@@ -45,3 +45,6 @@ fan_times = [0; 127; 167; 318; 518; 552; 669];
 fan_targets = [2054; 2255; 2450; 2702; 2450; 2272; 2060];
 fan_command = @(time) interp1(fan_times, fan_targets, time, 'previous', 'extrap');
 options = odeset('RelTol', 1e-6, 'AbsTol', 1e-7, 'MaxStep', 0.25);
+
+P_input = [t, P];
+fan_input = [fan_times, fan_targets; t(end), fan_targets(end)];

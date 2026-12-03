@@ -42,7 +42,10 @@ results = table(fan_speeds, ambient, T_max, T_final, time_to_55, time_to_50, ...
 disp(results);
 fprintf("Cooling times: first sampled crossing, not settling; NaN means not reached.\n");
 p.T_amb = 24;
-save(fullfile(projectDir, 'data', 'fan_scenarios.mat'), ...
+outputDir = fullfile(projectDir, 'results', 'scenarios');
+if ~isfolder(outputDir), mkdir(outputDir); end
+writetable(results, fullfile(outputDir, 'scenario_metrics.csv'));
+save(fullfile(outputDir, 'fan_scenarios.mat'), ...
     't', 'temperatures', 'results', 'fan_speeds', 'ambient', 'p');
 
 % One figure: RPM effect and ambient-temperature effect

@@ -42,7 +42,7 @@ nexttile;
 plot(t_seconds, rpm, 'g');
 title("CPU Fans");
 xline(t_load, '--m', 'Load Start', 'LineWidth', 2);
-xline(127, '-.k', 'RPM Increase', 'LineWidth', 2);
+xline(127, '-.y', 'RPM Increase', 'LineWidth', 2);
 xline(t_cooling, '--m', 'Cooling Start', 'LineWidth', 2);
 xlabel("Time [s]");
 ylabel("Fan speed [RPM]");

@@ -4,12 +4,10 @@ clc; close all;
 scriptDir = fileparts(mfilename("fullpath"));
 run(fullfile(scriptDir, "thermal_fan_setup.m"));
 
-% Inputs for the Simulink model
-P_input = [t, P];
-fan_input = [fan_times, fan_targets; t(end), fan_targets(end)];
 modelPath = fullfile(projectDir, "simulink", "thermal_fan_model.slx");
 
 % Simulink simulation
+Simulink.fileGenControl('set', 'CacheFolder', fullfile(tempdir, 'cpu-thermal-simulation-cache'), 'createDir', true);
 out_fan = sim(modelPath);
 sim_states = out_fan.fan_states;
 sim_values = interp1(sim_states.Time, sim_states.Data, t, 'linear');
